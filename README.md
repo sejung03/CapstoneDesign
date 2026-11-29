@@ -82,8 +82,9 @@ HearO는 사용자의 증상을 정리하고 적합한 진료과와 주변 의�
 
 - 음성 입력을 통한 증상 전달 및 문진 답변 (STT)
 - 후속 질문 음성 읽기 (TTS), 음량 조절 및 텍스트 입력 지원
-- 배포 환경에서는 외부 STT API와 브라우저 음성 합성을 활용하는 구성 지원
-- 로컬 환경에서는 faster-whisper 기반 한국어 음성 인식 및 Windows 음성 합성 지원
+- faster-whisper 기반 음성 인식 및 Windows 음성 합성 구현
+- 웹 배포를 위한 외부 STT API 및 브라우저 음성 합성 연동
+- 실행 환경과 설정에 따른 음성 처리 방식 지원
 - 한국어, 영어, 중국어 간체, 베트남어, 우즈베크어 UI
 - PC 및 모바일 반응형 레이아웃, 라이트 모드 및 다크 모드
 
@@ -91,40 +92,34 @@ HearO는 사용자의 증상을 정리하고 적합한 진료과와 주변 의�
 
 ```mermaid
 flowchart TD
-    A["증상 입력 (텍스트 / 음성)"] --> B[증상 확인 및 적응형 문진]
-    B --> C[1·2순위 진료과 안내]
-    C --> D[의료기관 검색 및 추천]
-    D --> E[운영시간 및 상세정보 확인]
-    E --> F[길찾기]
-    B -->|위급 징후| G[긴급 연락 및 응급 안내]
-    C --> H[문진 정리본 PDF 출력]
-    A -->|의료기관 직접 검색| D
+    A["증상 입력 (텍스트 / 음성)"] --> B{"위급 징후 확인"}
+    B -->|즉시 응급| G["119 및 응급 도움"]
+    B -->|일반 상담| C["적응형 문진"]
+    C --> D["1·2순위 진료과 안내"]
+    D --> E["의료기관 검색 및 추천"]
+    D --> H["문진 정리본 PDF"]
+    I["병원·약국 직접 검색"] --> E
+    E --> F["운영시간 · 상세정보 · 길찾기"]
 ```
+
+문진 과정에서 위험 신호를 지속적으로 확인하며, 즉시 응급 상황으로 판단되는 경우 119 및 응급 도움을 안내합니다. <br>의료기관 검색은 문진 없이도 이용할 수 있습니다.
 
 ## 시스템 구성
 
 ```mermaid
 flowchart TB
-    U["사용자 (PC / 모바일)"]
-    subgraph V["Vercel 웹 서비스"]
-        F["웹 인터페이스 (React / Next.js)"]
-        S[Next.js 서버 API]
-        C[문진 엔진]
-        R[참조 데이터 CSV]
-        F <--> S
-        S <--> C
-        C --> R
-    end
-    U <--> F
-    F <--> M[카카오맵 SDK 및 장소 검색]
-    C <--> L[OpenAI Responses API]
-    C <--> DB[(Supabase / PostgreSQL)]
-    S <--> DB
-    S <--> A[길찾기 및 공공데이터 API]
-    S <--> STT[외부 STT API]
-    F --> TTS[브라우저 음성 합성]
-    P[의료정보 데이터 파이프라인] --> R
-    P --> DB
+    U["사용자 (PC / 모바일)"] --> F["웹 인터페이스<br/>Next.js · React"]
+
+    F --> S["서버 API<br/>Next.js Route Handlers"]
+    F <--> M["카카오맵 SDK"]
+
+    S <--> C["문진 엔진<br/>규칙 기반 · OpenAI Responses API"]
+    S <--> A["의료기관 검색 지원<br/>공공데이터 · 길찾기 API"]
+    S <--> DB["회원 인증 및 개인화<br/>Supabase Auth · PostgreSQL"]
+    S <--> V["음성 처리<br/>faster-whisper · 외부 STT API"]
+
+    C <--> R["의료정보 참조 데이터<br/>Supabase · CSV"]
+    P["의료정보 데이터 파이프라인<br/>Python"] --> R
 ```
 
 | 모듈 | 주요 역할 |
@@ -136,7 +131,19 @@ flowchart TB
 
 문진 엔진은 Supabase의 참조 데이터를 사용하며 조회에 실패하면 동일 버전의 시드 CSV로 전환합니다. <br>의료기관 검색은 카카오 API를 사용하고, 국립중앙의료원의 의료기관 정보를 대조하여 등록 운영시간을 연결합니다.
 
-배포용 음성 인식의 기본 설정은 OpenAI STT이며, BAZE 연동도 선택적으로 지원합니다. <br>외부 STT를 사용하는 경우 후속 질문 읽기는 브라우저 음성 합성을 이용합니다. <br>로컬 개발 환경에서는 `voice_service`를 별도로 실행하여 음성 입출력을 이용할 수 있습니다.
+### 음성 처리 구성
+
+faster-whisper 기반 음성 인식과 Windows 음성 합성을 사용하는 Python 음성 서버를 구현했습니다. <br>웹 서비스 배포를 위해 외부 STT API와 브라우저 음성 합성도 연동했으며, 실행 환경과 설정에 따라 음성 처리 방식을 구분합니다.
+
+| 구분 | 로컬 실행 환경 | 웹 배포 환경 |
+| --- | --- | --- |
+| 음성 인식 (STT) | faster-whisper | OpenAI STT / BAZE |
+| 음성 합성 (TTS) | Windows SpeechSynthesizer | Web Speech API |
+| 처리 방식 | Python 음성 서버 | 외부 API 및 브라우저 |
+
+배포용 STT의 기본 설정은 OpenAI이며, BAZE 연동도 선택적으로 지원합니다.
+
+상세 자료: [로컬 음성 서버](voice_service/README.md) / [배포용 음성 기능](frontend/docs/VOICE_PREVIEW.md)
 
 ## 기술 스택
 
@@ -149,8 +156,9 @@ flowchart TB
 | Map & Public Data | Kakao Maps JavaScript SDK, Kakao Local API, 길찾기 API, 공공데이터포털 Open API |
 | Data Pipeline | Python, openpyxl, ruamel.yaml, Psycopg |
 | PDF | PDF.js, 브라우저 인쇄 및 PDF 출력 |
-| Voice (배포용) | OpenAI STT, BAZE (선택), Web Speech API |
-| Voice (로컬) | Python, FastAPI, Uvicorn, faster-whisper, Windows SpeechSynthesizer |
+| STT (음성 인식) | faster-whisper, OpenAI STT, BAZE (선택) |
+| TTS (음성 합성) | Windows SpeechSynthesizer, Web Speech API |
+| Voice Server | Python, FastAPI, Uvicorn |
 | Test | Node.js test runner, jsdom |
 | Deployment | Vercel |
 
