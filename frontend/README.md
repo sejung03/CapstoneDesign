@@ -1,3 +1,13 @@
+# HearO Frontend
+
+> 이 문서는 프론트엔드 개발 과정과 버전별
+> 변경 이력을 기록한 문서입니다.
+>
+> 현재 서비스의 기능 및 시스템 구성은
+> [프로젝트 README](../README.md)를 참고하세요.
+>
+> 서비스 주소: https://capstone-design-sigma.vercel.app/
+
 # 의료 안내
 
 > 5개 언어 UI가 추가되었습니다. [다국어 안내](docs/I18N.md)를 확인하세요. 화면은 저장된 번역 파일을 사용하며 실행 중 Gemini API를 호출하지 않습니다.
