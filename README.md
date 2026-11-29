@@ -1,108 +1,151 @@
-# 의료 정보 도우미 AI Agent
+<div align="center">
+  <img src="frontend/brand-icon.png" alt="HearO logo" width="100" />
+  <h1>HearO</h1>
+  <p><strong>AI 기반 의료기관 안내 서비스</strong></p>
+  <p>증상 기반 진료과 안내부터 의료기관 검색, 운영시간 확인, 길찾기까지</p>
+  <p><a href="https://capstone-design-sigma.vercel.app/"><strong>HearO 서비스 바로가기</strong></a></p>
+  <p>
+    <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
+    <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+    <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
+    <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
+    <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white" alt="OpenAI" />
+    <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel" />
+  </p>
+  <p>한림대학교 소프트웨어캡스톤디자인 | Team 소세지</p>
+</div>
 
-증상 기반 진료과 안내 및 위치 기반 의료기관 탐색 서비스
-
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
-
-[프로젝트 소개](#프로젝트-소개) · [주요 기능](#주요-기능) · [시스템 구성](#시스템-구성) · [데이터 구축](#의료정보-데이터-구축) · [실행 방법](#실행-방법) · [팀 소개](#팀-소개)
+[프로젝트 소개](#프로젝트-소개) · [주요 기능](#주요-기능) · [시스템 구성](#시스템-구성) · [데이터 구축](#의료정보-데이터-구축) · [팀 소개](#팀-소개) · [실행 및 배포](#실행-및-배포)
 
 ## 프로젝트 소개
 
-의료 정보 도우미 AI Agent는 사용자의 증상을 정리하고 적합한 진료과와 주변 의료기관을 안내하는 웹 서비스입니다.
+HearO는 사용자의 증상을 정리하고 적합한 진료과와 주변 의료기관을 안내하는 웹 서비스입니다. 어떤 진료과를 방문해야 하는지 모르거나 가까운 의료기관의 운영 여부를 확인하기 어려울 때 필요한 정보를 제공합니다.
 
-증상에 따른 진료과 선택, 병원 및 약국 검색, 운영시간 확인, 길찾기까지 의료기관 방문에 필요한 정보를 하나의 화면에서 제공합니다. 의료정보 참조 데이터와 규칙 기반 문진 엔진을 바탕으로 자연어 입력을 처리하며, 필요한 경우 LLM을 활용합니다.
+의료정보 참조 데이터와 규칙 기반 문진 엔진, LLM을 활용해 자연어 증상 입력과 추가 질문을 처리합니다. 문진 결과에 따른 의료기관 검색, 운영시간 확인, 길찾기 및 의료진에게 전달할 상담 정리본까지 하나의 서비스에서 제공합니다.
 
 | 구분 | 내용 |
 | --- | --- |
 | 프로젝트 | 한림대학교 소프트웨어캡스톤디자인 |
 | 팀명 | 소세지 (소중한 건강을 세심하게 지금 여기서) |
 | 과제 수행 기간 | 2026.09.01 ~ 2026.12.21 |
+| 서비스명 | HearO |
+| 배포 환경 | Vercel |
+| 서비스 주소 | https://capstone-design-sigma.vercel.app/ |
+
+<img width="2557" height="1227" alt="image" src="https://github.com/user-attachments/assets/938fd5bc-b196-4469-b710-f8fda10cf5e2" />
 
 ## 주요 기능
 
 ### AI 문진 및 진료과 안내
 
 - 자연어 증상 입력 및 표준 증상 분류
-- 사용자 응답에 따른 적응형 문진과 추가 확인 질문
-- 증상 및 연령, 성별 조건을 고려한 진료과 안내
-- 위급 징후 확인 및 응급 도움 연결
+- 사용자 응답에 따른 적응형 문진 및 추가 확인 질문
+- 증상, 연령, 성별 조건을 고려한 진료과 안내
+- 문진 결과에 따른 1·2순위 진료과별 의료기관 검색 및 추천
+- 위급 징후 확인 및 응급 도움 안내
 
 ### 의료기관 검색 및 지도
 
 - 현재 위치, 지역명, 의료기관명 기반 병원 및 약국 검색
 - 진료과목, 운영 여부, 기관 유형별 필터
-- 요일별 및 공휴일 등록 운영시간 확인
-- 진료과 정보와 이용 선호를 반영한 의료기관 추천 및 추천 근거 표시
-- 카카오맵 연동, 마커 클러스터링, 지도 영역 재검색
+- 요일별·공휴일 등록 운영시간 확인 및 운영시간 누락 시 확인 필요 표시
+- 진료과 및 이용 선호를 반영한 의료기관 추천과 추천 근거 표시
+- 카카오맵 연동, 마커 클러스터링, 지도 영역 재검색 및 목록 보기
 - 도보, 대중교통, 자동차 길찾기와 이동거리 및 예상 소요 시간 안내
+- 길찾기 요청 시점에 경로를 조회하고 유효한 조회 결과를 재사용
 - 의료기관 상세정보, 주소 및 전화번호 복사
 
-### 분석서 및 응급 보조
+### 상담 정리본 및 응급 도움
 
-- 의료진 전달용 정보 정리 및 분석서 편집, 복사, 출력
-- 건강정보 PDF 출력 및 PDF.js 기반 문서 불러오기
-- 119 연락 안내, 현재 위치 및 신고 위치 확인
-- 심폐소생술, 자동심장충격기, 성인 기도폐쇄, 출혈, 화상, 경련 등 응급처치 자료 및 영상 제공
+- 문진 결과와 건강정보를 정리한 의료진 전달용 PDF 출력
+- PDF.js 기반 이전 분석서 불러오기 및 내용 확인
+- 119 연락 안내, 현재 위치 확인 및 신고 위치 지정
+- 심폐소생술, 자동심장충격기, 성인 기도폐쇄, 출혈, 화상, 경련 등 응급처치 자료 및 영상 안내
 
 ### 회원 및 개인화
 
 - Supabase Auth 기반 카카오 로그인, 가입 및 회원 탈퇴
-- 건강정보 처리 및 저장 동의 관리
-- 계정별 검색 설정, 즐겨찾기 및 이용 횟수 관리
+- 건강정보 처리 및 선택적 저장 동의 관리
+- 계정별 건강정보, 검색 설정, 의료기관 즐겨찾기 관리
+- 의료기관 및 진료과 선택 기록을 활용한 개인화
 - GUMO에서 착안한 행동 온톨로지 모델과 선호 기반 추천
 
-### 다국어 및 접근성
+### 음성 및 접근성
 
+- 음성 입력을 통한 증상 전달 및 문진 답변 (STT)
+- 후속 질문 음성 읽기 (TTS), 음량 조절 및 텍스트 입력 지원
+- 배포 환경에서는 외부 STT API와 브라우저 음성 합성을 활용하는 구성 지원
+- 로컬 환경에서는 faster-whisper 기반 한국어 음성 인식 및 Windows 음성 합성 지원
 - 한국어, 영어, 중국어 간체, 베트남어, 우즈베크어 UI
-- faster-whisper 기반 한국어 음성 인식 및 Windows 음성 합성
-- PC 및 모바일 반응형 레이아웃
-- 라이트 모드 및 다크 모드
+- PC 및 모바일 반응형 레이아웃, 라이트 모드 및 다크 모드
 
 ## 서비스 이용 흐름
 
 ```mermaid
-flowchart LR
-    A[증상 입력] --> B[증상 확인 및 적응형 문진]
-    B --> C[진료과 안내]
-    C --> D[의료기관 검색]
+flowchart TD
+    A["증상 입력 (텍스트 / 음성)"] --> B[증상 확인 및 적응형 문진]
+    B --> C[1·2순위 진료과 안내]
+    C --> D[의료기관 검색 및 추천]
     D --> E[운영시간 및 상세정보 확인]
     E --> F[길찾기]
     B -->|위급 징후| G[긴급 연락 및 응급 안내]
-    A -->|직접 검색| D
+    C --> H[문진 정리본 PDF 출력]
+    A -->|의료기관 직접 검색| D
 ```
 
 ## 시스템 구성
 
 ```mermaid
 flowchart TB
-    U[사용자] <--> F["웹 인터페이스<br/>React / Next.js"]
-    F <--> S[Next.js 서버 API]
+    U["사용자 (PC / 모바일)"]
+    subgraph V["Vercel 웹 서비스"]
+        F["웹 인터페이스 (React / Next.js)"]
+        S[Next.js 서버 API]
+        C[문진 엔진]
+        R[참조 데이터 CSV]
+        F <--> S
+        S <--> C
+        C --> R
+    end
+    U <--> F
     F <--> M[카카오맵 SDK 및 장소 검색]
-    S <--> C[문진 엔진]
     C <--> L[OpenAI Responses API]
-    C --> R[참조 데이터 CSV]
-    S <--> DB[(Supabase / PostgreSQL)]
+    C <--> DB[(Supabase / PostgreSQL)]
+    S <--> DB
     S <--> A[길찾기 및 공공데이터 API]
-    S <--> V[로컬 음성 서버]
-    V --> STT[faster-whisper]
-    V --> TTS[Windows TTS]
+    S <--> STT[외부 STT API]
+    F --> TTS[브라우저 음성 합성]
     P[의료정보 데이터 파이프라인] --> R
     P --> DB
 ```
 
 | 모듈 | 주요 역할 |
 | --- | --- |
-| [`frontend`](frontend/) | 사용자 인터페이스, 의료기관 검색, 지도, 길찾기, 서버 API, 인증 및 개인화 |
+| [`frontend`](frontend/) | 사용자 인터페이스, 의료기관 검색, 지도, 길찾기, 서버 API, 인증, 개인화 및 배포용 음성 연동 |
 | [`care_engine`](care_engine/) | 증상 분류, 문진 분기, 안전 규칙, LLM 연동 및 진료과 안내 |
 | [`data_pipeline`](data_pipeline/) | 의료정보 수집, 정제, 표준화, 진료과 매핑 및 DB 적재 |
 | [`voice_service`](voice_service/) | 로컬 한국어 음성 인식 및 음성 합성 |
 
 문진 엔진은 Supabase의 참조 데이터를 사용하며 조회에 실패하면 동일 버전의 시드 CSV로 전환합니다. 의료기관 검색은 카카오 API를 사용하고, 국립중앙의료원의 의료기관 정보를 대조하여 등록 운영시간을 연결합니다.
+
+배포용 음성 인식의 기본 설정은 OpenAI STT이며, BAZE 연동도 선택적으로 지원합니다. 외부 STT를 사용하는 경우 후속 질문 읽기는 브라우저 음성 합성을 이용합니다. 로컬 개발 환경에서는 `voice_service`를 별도로 실행하여 음성 입출력을 이용할 수 있습니다. 음성 기능의 사용 가능 여부는 배포 설정 및 기기 지원 여부에 따라 달라집니다.
+
+## 기술 스택
+
+| 영역 | 기술 |
+| --- | --- |
+| Frontend | React, Next.js, JavaScript, CSS |
+| Backend | Node.js, Next.js Route Handlers |
+| AI | OpenAI Responses API, 규칙 기반 문진 엔진 |
+| Database & Auth | PostgreSQL, Supabase, Supabase Auth, Kakao OAuth |
+| Map & Public Data | Kakao Maps JavaScript SDK, Kakao Local API, 길찾기 API, 공공데이터포털 Open API |
+| Data Pipeline | Python, openpyxl, ruamel.yaml, Psycopg |
+| PDF | PDF.js, 브라우저 인쇄 및 PDF 출력 |
+| Voice (배포용) | OpenAI STT, BAZE (선택), Web Speech API |
+| Voice (로컬) | Python, FastAPI, Uvicorn, faster-whisper, Windows SpeechSynthesizer |
+| Test | Node.js test runner, jsdom |
+| Deployment | Vercel |
 
 ## 의료정보 데이터 구축
 
@@ -145,19 +188,13 @@ ICPC-2 증상 코드 320개에서 제외 기준을 적용해 240개 후보를 �
 
 상세 자료: [데이터 파이프라인](data_pipeline/README.md) / [참조 데이터 적재 검증](data_pipeline/reports/step6_load.md) / [문진 데이터 검증](data_pipeline/reports/step7_intake.md)
 
-## 기술 스택
+## 팀 소개
 
-| 영역 | 기술 |
+| 구성원 | 담당 영역 |
 | --- | --- |
-| Frontend | React, Next.js, JavaScript, CSS |
-| Backend | Node.js, Next.js Route Handlers |
-| AI | OpenAI Responses API, 규칙 기반 문진 엔진 |
-| Database & Auth | PostgreSQL, Supabase, Supabase Auth, Kakao OAuth |
-| Map & Public Data | Kakao Maps JavaScript SDK, Kakao Local API, 길찾기 API, 공공데이터포털 Open API |
-| Data Pipeline | Python, openpyxl, ruamel.yaml, Psycopg |
-| PDF | PDF.js, 브라우저 인쇄 및 PDF 출력 |
-| Voice | Python, FastAPI, Uvicorn, faster-whisper, Windows SpeechSynthesizer |
-| Test | Node.js test runner, jsdom |
+| 전소현 (팀 대표) | 의료정보 데이터 구축, 적응형 문진 및 진료과 안내 |
+| 백강준 | UI/UX, 프론트엔드, 의료기관 검색, 지도, 운영시간 및 길찾기 |
+| 조세정 | 회원 인증, 행동 온톨로지 및 개인화, 다국어 UI, 음성 인식 및 합성(STT/TTS) |
 
 ## 프로젝트 구조
 
@@ -177,7 +214,7 @@ CapstoneDesign/
 │   ├── llm/              # LLM 연동 및 출력 검증
 │   └── eval/             # 평가 코드
 ├── data_pipeline/
-│   ├── pipeline/         # 데이터 처리 스크립트
+│   ├── pipeline/        # 데이터 처리 스크립트
 │   ├── config/           # 데이터 및 문진 설정
 │   ├── db/               # 시드 데이터 및 마이그레이션
 │   └── reports/          # 구축 및 검증 보고서
@@ -186,13 +223,13 @@ CapstoneDesign/
 └── README.md
 ```
 
-## 실행 방법
+## 실행 및 배포
 
 ### 1. 개발 환경
 
 - Node.js 24.15 이상 권장 (Node.js 22 사용 시 22.22.2 이상)
 - Git, npm
-- Python 3 (데이터 구축), Python 3.11 x64 (Windows 음성 기능)
+- Python 3 (데이터 구축), Python 3.11 x64 (Windows 로컬 음성 기능)
 
 ### 2. 설치
 
@@ -205,6 +242,8 @@ npm ci
 copy .env.example .env.local
 ```
 
+`.env.local`이 이미 존재하는 경우 기존 설정 파일을 덮어쓰지 않습니다.
+
 ### 3. 환경변수 설정
 
 `frontend/.env.local`에 기능별 API 키와 연결 정보를 입력합니다.
@@ -212,7 +251,7 @@ copy .env.example .env.local
 | 환경변수 | 용도 |
 | --- | --- |
 | `KAKAO_JAVASCRIPT_KEY` | 지도 SDK 및 장소 검색 |
-| `KAKAO_REST_API_KEY` | 길찾기 API |
+| `KAKAO_REST_API_KEY` | 카카오 REST API |
 | `DATA_SERVICE_KEY` | 병의원 및 약국 공공데이터 |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase 프로젝트 URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase 공개 키 |
@@ -221,13 +260,15 @@ copy .env.example .env.local
 | `LLM_PROVIDER` | LLM 제공업체 (`openai` / `mock`) |
 | `OPENAI_API_KEY` | OpenAI API 키 |
 | `LLM_MODEL` | LLM 모델 설정 (선택) |
+| `NEXT_PUBLIC_VOICE_ENABLED` | 음성 기능 활성화 |
 
 - 전체 설정: [`frontend/.env.example`](frontend/.env.example)
 - 지도 및 공공데이터: [API 설정 가이드](frontend/docs/SETUP.md)
 - 회원 및 DB: [Supabase 설정 가이드](frontend/docs/SUPABASE.md)
 - 문진 및 LLM: [Care Engine](care_engine/README.md)
+- 배포용 음성 인식: [음성 설정 가이드](frontend/docs/VOICE_PREVIEW.md)
 
-카카오 SDK 허용 도메인과 Supabase OAuth 콜백을 접속 주소에 맞게 등록합니다. 회원 기능은 관련 DB 마이그레이션을 적용한 뒤 사용합니다. 실제 API 키는 `.env.local`에 보관하고 Git 관리 대상에서 제외합니다.
+카카오 SDK 허용 도메인과 Supabase OAuth 콜백을 접속 주소에 맞게 등록합니다. 회원 기능은 관련 DB 마이그레이션을 적용한 뒤 사용합니다. 실제 API 키는 `.env.local` 또는 배포 환경의 환경변수로 관리하며 Git에 포함하지 않습니다.
 
 ### 4. 웹 서비스 실행
 
@@ -237,7 +278,7 @@ npm run dev
 
 접속 주소: [http://127.0.0.1:3080](http://127.0.0.1:3080)
 
-### 5. 음성 기능 실행 (Windows)
+### 5. 로컬 음성 기능 실행 (Windows, 선택)
 
 Windows 한국어 음성을 설치한 후 저장소 루트에서 음성 서버 의존성을 설치합니다.
 
@@ -271,26 +312,28 @@ npm run eval:risk
 
 실제 OpenAI API를 사용하는 평가는 [문진 엔진 평가 가이드](care_engine/README.md)를 참고하세요.
 
+### 7. Vercel 배포
+
+- GitHub 저장소를 Vercel에 연결하고 Root Directory를 `frontend`로 지정합니다.
+- 빌드에 저장소 상위의 `care_engine`과 `data_pipeline`을 포함할 수 있도록 **Include source files outside of the Root Directory in the Build Step** 옵션을 활성화합니다.
+- 필요한 환경변수 및 `APP_URL`을 등록하고 카카오 SDK 허용 도메인과 Supabase 인증 콜백을 설정합니다.
+- 배포 후 문진, 의료기관 검색, 인증, 음성 기능 및 모바일 화면을 점검합니다.
+
+상세 자료: [Vercel 배포 가이드](frontend/docs/VERCEL_DEPLOYMENT.md) / [배포 및 모바일 점검](frontend/docs/RELEASE_SMOKE_TEST.md)
+
 ## 개인정보 및 이용 안내
 
-- 건강정보 처리 및 저장 동의를 구분하고, Supabase RLS를 통해 계정별 데이터 접근을 관리합니다.
-- 개인화에는 검색 설정, 즐겨찾기, 길찾기 및 전화번호 복사 등 제한된 이용 횟수를 활용합니다.
-- 의료기관의 운영 여부는 등록된 시간표 기준으로 표시합니다. 방문 전 해당 기관에 운영시간을 확인하시기 바랍니다.
-- 본 서비스는 진료과 및 의료기관 탐색을 위한 캡스톤디자인 프로젝트이며, 질병의 진단과 처방은 의료진의 영역입니다. 응급 상황에서는 119에 직접 연락하세요.
-
-## 팀 소개
-
-| 구성원 | 담당 영역 |
-| --- | --- |
-| 전소현 (팀 대표) | 의료정보 데이터 구축, 적응형 문진 및 진료과 안내 |
-| 백강준 | 프론트엔드, 의료기관 검색, 지도, 운영시간 및 길찾기 |
-| 조세정 | 회원 인증, 행동 온톨로지 및 개인화, 다국어 UI |
+- 건강정보 처리 및 저장 동의를 구분하고 Supabase RLS를 통해 계정별 데이터 접근을 관리합니다.
+- 외부 AI를 통한 문진 및 음성 인식은 건강정보 처리 동의 범위에 따라 이루어집니다. HearO는 외부 STT에 전달하는 녹음 파일을 자체 저장하지 않습니다.
+- 개인화에는 검색 설정, 즐겨찾기, 의료기관 및 진료과 선택 기록 등을 활용합니다.
+- 의료기관의 운영 여부는 등록된 시간표 기준으로 표시합니다. 실제 방문 전 해당 기관에 운영시간을 확인하시기 바랍니다.
+- 본 서비스는 진료과 및 의료기관 탐색을 위한 캡스톤디자인 프로젝트이며, 질병의 진단과 처방을 제공하지 않습니다. 응급 상황에서는 119에 직접 연락하세요.
 
 ## 개발 문서
 
 | 문서 | 내용 |
 | --- | --- |
-| [Frontend](frontend/README.md) | 웹 앱 실행 및 개발 이력 |
+| [Frontend](frontend/README.md) | 웹 앱 개발 및 버전별 변경 이력 |
 | [API 설정](frontend/docs/SETUP.md) | 지도, 운영시간, 길찾기 설정 |
 | [Care Engine](care_engine/README.md) | 문진 엔진, LLM 및 평가 |
 | [Data Pipeline](data_pipeline/README.md) | 의료정보 구축 과정 및 검증 |
@@ -299,3 +342,6 @@ npm run eval:risk
 | [회원 및 개인화 연동](frontend/docs/TEAM3_INTEGRATION.md) | 인증과 개인화 API 연동 |
 | [I18N](frontend/docs/I18N.md) | 다국어 리소스 관리 |
 | [Voice Service](voice_service/README.md) | 로컬 한국어 음성 입출력 |
+| [배포용 음성 기능](frontend/docs/VOICE_PREVIEW.md) | 외부 STT 및 브라우저 음성 합성 설정 |
+| [Vercel Deployment](frontend/docs/VERCEL_DEPLOYMENT.md) | 배포 환경 및 문진 엔진 설정 |
+| [Release Smoke Test](frontend/docs/RELEASE_SMOKE_TEST.md) | 모바일 및 배포 환경 점검 항목 |
