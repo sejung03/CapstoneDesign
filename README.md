@@ -16,7 +16,7 @@
   <p>한림대학교 소프트웨어캡스톤디자인 | Team 소세지</p>
 </div>
 
-[프로젝트 소개](#프로젝트-소개) · [주요 기능](#주요-기능) · [시스템 구성](#시스템-구성) · [데이터 구축](#의료정보-데이터-구축) · [팀 소개](#팀-소개) · [실행 및 배포](#실행-및-배포)
+[프로젝트 소개](#프로젝트-소개) · [프로젝트 문서](#프로젝트-문서) · [주요 기능](#주요-기능) · [시스템 구성](#시스템-구성) · [데이터 구축](#의료정보-데이터-구축) · [팀 소개](#팀-소개) · [실행 및 배포](#실행-및-배포)
 
 ## 프로젝트 소개
 
@@ -34,6 +34,13 @@ HearO는 사용자의 증상을 정리하고 적합한 진료과와 주변 의�
 | 서비스 주소 | https://capstone-design-sigma.vercel.app/ |
 
 <img width="2557" height="1227" alt="image" src="https://github.com/user-attachments/assets/938fd5bc-b196-4469-b710-f8fda10cf5e2" />
+
+## 프로젝트 문서
+
+| 자료 | 설명 | 바로가기 |
+| --- | --- | --- |
+| 포스터 | 과제 목적, 시스템 구성 및 활용 방안 | [PDF 보기](docs/HearO_Poster.pdf) |
+| 발표자료 | 서비스 소개, 주요 기능 및 구현 방식 | [PDF 보기](docs/HearO_Presentation.pdf) |
 
 ## 주요 기능
 
@@ -219,6 +226,9 @@ CapstoneDesign/
 │   ├── db/               # 시드 데이터 및 마이그레이션
 │   └── reports/          # 구축 및 검증 보고서
 ├── voice_service/        # 로컬 음성 서버
+├── docs/                 # 프로젝트 문서
+│   ├── HearO_Poster.pdf
+│   └── HearO_Presentation.pdf
 ├── dev.cmd               # Windows 통합 실행 스크립트
 └── README.md
 ```
